@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thu chi xe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9BE2EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thu chi xe">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F1F8FA;color:#0E1B4D;font:400 15px/22px 'Be Vietnam Pro',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1AA7B8;outline-offset:1px}
+#app{max-width:520px;margin:0 auto;padding-bottom:96px}
+.p{padding:20px 16px 0;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:27px;line-height:34px;font-weight:700;letter-spacing:-.02em}
+h2{margin:0;font-size:16px;line-height:22px;font-weight:700}
+.m{color:#4A587C;font-size:13px;line-height:18px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{background:#fff;border-radius:14px;padding:14px}
+#app .hero{background:#9BE2EA;border-radius:0 0 28px 28px;margin:0 -16px;padding:10px 20px 22px}
+.hero .big{font-size:42px;line-height:52px;font-weight:700;letter-spacing:-.035em}
+.tile{background:#fff;border-radius:16px;padding:11px 14px}.tile b{display:block;font-size:18px;line-height:25px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:7px}
+.home{padding:0 16px}.c{display:flex;flex-direction:column;gap:14px;min-width:0}.home.c,.home>.c+.c{margin-top:14px}
+.tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px}
+.tr button{border:0;background:none;padding:8px 0 6px;border-radius:12px;font-size:13px;color:#4A587C;font-weight:500}
+.tr button.on{background:#D4F1F4;color:#0E1B4D;font-weight:700}
+.tr span{height:104px;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-bottom:6px}
+.tr i{width:13px;min-height:3px;border-radius:5px 5px 2px 2px}
+.dn{display:grid;grid-template-columns:136px minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
+.dn li{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:26px}.dn ul{list-style:none;margin:0;padding:0}
+.sb{display:flex;gap:3px;height:12px;margin-top:8px}.sb i{border-radius:4px}
+.month button{width:48px;height:44px;border:0;background:none;font-size:24px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px;font-size:14px}
+.bar i{display:block;height:12px;border-radius:3px}
+.row{width:100%;border:0;background:none;padding:11px 0;text-align:left;min-height:56px;border-top:1px solid #DFE9F1}
+.row:first-child{border-top:0}
+.card.row{padding:11px 14px;background:#fff}.card.row.warn{background:#FFEBC9}
+.b{font-weight:600}.thu{color:#2237C7}.chi{color:#B83A14}
+.btn{height:48px;border-radius:12px;border:1.5px solid #2237C7;background:#fff;color:#2237C7;font-weight:600;padding:0 12px}
+.btn.f{background:#2237C7;color:#fff}.btn.x{border-color:#B83A14;color:#B83A14}
+.warn{background:#FFEBC9}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ch{height:44px;padding:0 4px;border-radius:11px;border:1px solid #C3D3DF;background:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.ch.on{background:#0E1B4D;border-color:#0E1B4D;color:#fff}
+.chi-on .ch.on{background:#B83A14;border-color:#B83A14}.thu-on .ch.on{background:#2237C7;border-color:#2237C7}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#D6E6EC}
+.seg button{height:44px;border:0;border-radius:11px;background:none;font-weight:700}
+.amt{text-align:center;font-size:40px;line-height:50px;font-weight:700;letter-spacing:-.03em}
+.key{height:46px;border:0;border-radius:12px;background:#fff;font-size:20px;font-weight:600}
+label{display:block;font-size:13px;line-height:18px;color:#4A587C}
+label input,label select{display:block;width:100%;min-width:0;height:46px;margin-top:4px;padding:0 10px;border:1px solid #8B9ABB;border-radius:10px;background:#fff;color:#0E1B4D;font-size:16px;-webkit-appearance:none;appearance:none}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;color:#0E1B4D;font-size:15px}
+.ck input{width:22px;height:22px;margin:0;flex:none;-webkit-appearance:auto;appearance:auto;accent-color:#2237C7}
+.save{position:sticky;bottom:0;padding:10px 0 14px;background:#F1F8FA}
+.save button{width:100%;height:54px;border:0;border-radius:14px;color:#fff;font-size:17px;font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #D6E6EC;padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:520px;height:72px;margin:0 auto;padding:0 8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+nav button{height:50px;border:0;border-radius:14px;background:none;font-size:12px;font-weight:600;color:#4A587C;padding:0}
+nav .on{color:#2237C7;font-weight:700}nav .go{background:#2237C7;color:#fff;font-size:15px}
+.meter{height:8px;margin-top:6px;border-radius:4px;background:#D6E6EC;overflow:hidden}.meter i{display:block;height:8px}
+.due{padding:8px 10px;border-radius:10px;background:#F1F8FA;font-size:13px;line-height:18px}.due b{display:block;font-size:15px;line-height:21px;font-weight:600}
+#toast{position:fixed;left:16px;right:16px;top:12px;max-width:488px;margin:0 auto;pointer-events:none;padding:13px 16px;border-radius:12px;background:#0E1B4D;color:#fff;z-index:5}
+#ask{position:fixed;inset:0;background:rgba(14,27,77,.55);display:flex;align-items:flex-end;z-index:6}
+#ask>div{width:100%;max-width:520px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;padding:20px 16px 24px}
+#pin{position:fixed;inset:0;z-index:7;background:#9BE2EA;display:flex;align-items:center;justify-content:center;padding:24px}
+#pin form{width:100%;max-width:340px;background:#fff;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:14px}
+#pin input{text-align:center;font-size:24px;letter-spacing:.25em;height:56px}
+[hidden]{display:none!important}
+nav svg{display:block;width:22px;height:22px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button{line-height:16px}nav .go svg{display:none}
+.xe{display:grid;gap:14px}
+.ct{display:grid;gap:4px}.ct button{height:50px;border:0;border-radius:14px 14px 0 0;background:#fff;font-weight:600;color:#0E1B4D;margin-bottom:0}
+.ct.has button{background:#E4EDF2;color:#8B9ABB;font-weight:500;height:42px;align-self:end}.ct.has button.on{background:#0E1B4D;color:#fff;font-weight:700;height:50px}
+.pane{background:#fff;border-radius:0 0 14px 14px;padding:10px 14px;text-align:center}.ct.has+.pane{background:#0E1B4D;color:#fff}
+.ch.dim{background:#E4EDF2;border-color:#E4EDF2;color:#62708F;font-weight:500}
+.rh{display:grid;gap:12px}.tp{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:46px;margin-top:6px;padding:5px 12px;border:1px solid #C3D3DF;border-radius:11px;background:#fff;text-align:left}
+.tp.on{background:#D4F1F4;border:2px solid #2237C7;font-weight:600}input[readonly]{background:#D4F1F4!important}
+.calw{display:grid;gap:14px}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px}
+.dc{border:0;background:none;padding:3px 0 4px;border-radius:10px;min-width:0;text-align:center}
+.dc.on{background:#D4F1F4;box-shadow:inset 0 0 0 2px #2237C7}.dn1{display:block;font-size:14px;line-height:20px;font-weight:600}
+.dc i{display:block;height:16px;margin-top:2px;font:600 11px/16px 'Be Vietnam Pro',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.dc i.st{border-radius:5px 0 0 5px;margin-left:2px}.dc i.en{border-radius:0 5px 5px 0;margin-right:2px}.dc i.st.en{border-radius:5px}
+.dc b{display:block;height:18px;font-size:12px;line-height:18px;color:#2237C7}
+@media(min-width:768px){
+#app{max-width:1180px;margin:0;padding:0 8px 32px 208px}
+nav{right:auto;top:0;width:200px;border-top:0;border-right:1px solid #D6E6EC}
+nav div{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:24px 14px}
+nav button{display:flex;align-items:center;gap:12px;height:50px;padding:0 14px;font-size:15px;text-align:left}
+nav button.on{background:#D4F1F4}nav svg{margin:0}nav .go{order:-1;justify-content:center;margin-bottom:10px;font-size:16px}
+.p,.home{padding:24px 16px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.home>.c+.c{margin-top:0}
+#app .hero{margin:0;border-radius:24px}.tr span{height:150px}.tr i{width:16px}
+.list{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+.rh{grid-template-columns:auto 380px;justify-content:space-between;align-items:center}.dc{overflow:visible}.dc i.st:not(.en){overflow:visible;position:relative;z-index:1}.calw{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}.dc i{height:19px;line-height:19px;font-size:12px;text-align:left;padding:0 5px;text-overflow:ellipsis}.dc b{font-size:13px}
+.xe{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.form{max-width:680px}.key{height:60px}
+#ask{align-items:center}#ask>div{border-radius:18px}#toast{left:216px}
+}
+.busy{opacity:.55;pointer-events:none}
+@media (max-width:767px){#nav{padding-bottom:env(safe-area-inset-bottom)}#app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<div id="app"><div class="p"><p>Đang mở sổ...</p></div></div>
+<nav id="nav" hidden><div></div></nav>
+<div id="pin" hidden><form id="pinF"><div><h1>Thu chi xe</h1><div class="m" style="margin-top:4px">Nhập mã PIN để mở sổ</div></div><label>Mã PIN<input id="pinI" type="password" inputmode="numeric" autocomplete="off" maxlength="40"></label><div id="pinE" class="chi b" role="alert" hidden></div><button class="btn f" id="pinB" style="height:52px">Mở sổ</button></form></div>
+<div id="toast" role="status" hidden></div>
+<div id="ask" role="dialog" aria-modal="true" hidden><div><p id="askT" style="margin:0 0 16px"></p><div class="g2"><button class="btn" id="askN">Quay lại</button><button class="btn f" id="askY">Đồng ý</button></div></div></div>
+<script>
+// Gửi yêu cầu về Apps Script của chủ sổ, không kèm đăng nhập Google nào
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbxu29ovUSpofaGx44-NG3DS-fXTxvxdE9DmNn4LL4aB8FgyUwqVRHJTBKs6oCfg_Fpg/exec';
+  function gui(y, ok, no) {
+    fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(y) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, loi: 'Không kết nối được. Kiểm tra mạng rồi thử lại.' }; })
+      .then(function (r) { if (r.ok) ok(r.kq); else no(new Error(r.loi)); });
+  }
+  function tao(ok, no) {
+    return {
+      withSuccessHandler: function (f) { return tao(f, no); },
+      withFailureHandler: function (f) { return tao(ok, f); },
+      vao: function (pin) { gui({ viec: 'vao', pin: pin }, ok, no); },
+      goi: function (the, viec, dl) { gui({ the: the, viec: viec, dl: dl }, ok, no); }
+    };
+  }
+  window.google = { script: { run: tao(function () {}, function () {}) } };
+})();
+</script>
+<script>
+(function () {
+  var D = null, T = 'tq', F = null, C = null, X = null, open = '', rx = '', cal = false, day = '', only = false, toastT;
+  var $ = function (i) { return document.getElementById(i); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var m = function (n) { n = Math.round(n || 0); return (n < 0 ? '-' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g, '.'); };
+  var digits = function (s) { return Number(String(s).replace(/\D/g, '')) || 0; };
+  var two = function (n) { return ('0' + n).slice(-2); };
+  var iso = function (d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); };
+  var today = function () { return iso(new Date()); };
+  var vn = function (s) { var p = s.split('-'); return p.length === 3 ? Number(p[2]) + '/' + Number(p[1]) + '/' + p[0] : 'Chưa nhập'; };
+  var dm = function (s) { var p = s.split('-'); return Number(p[2]) + '/' + Number(p[1]); };
+  var wide = matchMedia('(min-width:768px)');
+  var M = today().slice(0, 7);
+  var mName = function () { return 'Tháng ' + Number(M.slice(5)) + '/' + M.slice(0, 4); };
+  var nid = function (p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+  var car = function (id) { return D.xe.filter(function (x) { return x.id === id; })[0] || { ten: 'Xe đã xóa', km: 0, haoThuc: 0, giaMoi: 0 }; };
+  var dec = function (n, d) { return Number(n || 0).toFixed(d == null ? 1 : d).replace('.', ','); };
+  var CO = [['#56C7D4', '#0E1B4D'], ['#2237C7', '#fff'], ['#F5B83D', '#0E1B4D'], ['#8B5FBF', '#fff'], ['#8B9ABB', '#0E1B4D']];
+  var co = function (id) { return CO[Math.max(0, D.xe.map(function (x) { return x.id; }).indexOf(id)) % CO.length]; };
+  var short = function (n) { return n >= 1e6 ? dec(n / 1e6).replace(',0', '') + 'tr' : Math.round(n / 1e3) + 'k'; };
+  var sum = function (a, f) { return a.reduce(function (s, x) { return s + f(x); }, 0); };
+  var mon = function () { return D.so.filter(function (k) { return k.ngay.slice(0, 7) === M; }); };
+  var tot = function (a, l) { return sum(a, function (k) { return k.loai === l ? k.tien : 0; }); };
+  var days = function (s) { return Math.round((new Date(s + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 864e5); };
+
+  function toast(s) { $('toast').textContent = s; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { $('toast').hidden = true; }, 4500); }
+  function ask(s, yes) { $('askT').textContent = s; $('ask').hidden = false; $('askY').onclick = function () { $('ask').hidden = true; yes(); }; $('askY').focus(); }
+  $('askN').onclick = function () { $('ask').hidden = true; };
+
+  var TK = '', sau = null;
+  try { TK = localStorage.getItem('tcx') || ''; } catch (e) { TK = ''; }
+  function nho(v) { TK = v; try { if (v) localStorage.setItem('tcx', v); else localStorage.removeItem('tcx'); } catch (e) { return; } }
+  function hoiPin(f) { sau = f; $('pinI').value = ''; $('pinE').hidden = true; $('pin').hidden = false; $('pinI').focus(); }
+  $('pinF').onsubmit = function (e) {
+    e.preventDefault(); var b = $('pinB'); if (b.disabled || !$('pinI').value) return;
+    b.disabled = true; b.textContent = 'Đang kiểm tra...'; $('pinE').hidden = true;
+    var xong = function () { b.disabled = false; b.textContent = 'Mở sổ'; };
+    google.script.run.withSuccessHandler(function (t) { xong(); nho(t); $('pin').hidden = true; $('pinI').value = ''; $('pinI').blur(); var f = sau; sau = null; if (f) f(); })
+      .withFailureHandler(function (r) { xong(); $('pinE').textContent = String(r && r.message || r).replace(/^(Error|Exception): /, ''); $('pinE').hidden = false; $('pinI').value = ''; $('pinI').focus(); }).vao($('pinI').value);
+  };
+
+  function call(fn, arg, ok) {
+    if (!TK) return hoiPin(function () { call(fn, arg, ok); });
+    document.body.classList.add('busy');
+    var end = function () { document.body.classList.remove('busy'); };
+    var run = google.script.run
+      .withSuccessHandler(function (r) { end(); ok(r); })
+      .withFailureHandler(function (e) { end(); var t = String(e && e.message || e).replace(/^(Error|Exception): /, ''); if (t.indexOf('CAN_PIN') >= 0) { nho(''); return hoiPin(function () { call(fn, arg, ok); }); } toast(t); if (!D) $('app').innerHTML = '<div class="p"><h1>Chưa mở được sổ</h1><p>' + esc(t) + '</p></div>'; });
+    run.goi(TK, fn, arg === undefined ? null : arg);
+  }
+  function upd(msg, then) { return function (d) { D = d; if (then) then(); draw(); if (msg) toast(msg); }; }
+
+  function tripCalc(t) {
+    var ks = D.so.filter(function (k) { return k.chuyen === t.id; });
+    var got = sum(ks, function (k) { return k.loai === 'Thu' && k.hm !== 'Tiền típ' ? k.tien : 0; });
+    var tip = sum(ks, function (k) { return k.hm === 'Tiền típ' ? k.tien : 0; });
+    var by = {}; ks.forEach(function (k) { if (k.loai === 'Chi') by[k.hm] = (by[k.hm] || 0) + k.tien; });
+    var fuel = Math.round(t.km * t.lit100 / 100 * t.donGia / 1000) * 1000;
+    var spent = sum(Object.keys(by), function (h) { return by[h]; }) + fuel;
+    return { ks: ks, got: got, tip: tip, by: by, fuel: fuel, spent: spent, due: Math.max(0, t.gia - got), net: t.gia + tip - spent };
+  }
+
+  function monthBar() { return '<div class="r month"><button data-a="mo" data-v="-1" aria-label="Tháng trước">‹</button><span class="b">' + mName() + '</span><button data-a="mo" data-v="1" aria-label="Tháng sau">›</button></div>'; }
+
+  function shift(k) { var p = M.split('-').map(Number); return iso(new Date(p[0], p[1] - 1 + k, 1)).slice(0, 7); }
+  function inMon(v) { return D.so.filter(function (k) { return k.ngay.slice(0, 7) === v; }); }
+
+  function trend() {
+    var now = today().slice(0, 7), base = M > now ? M : (Number(now.slice(0, 4)) * 12 + Number(now.slice(5))) - (Number(M.slice(0, 4)) * 12 + Number(M.slice(5))) < 6 ? now : M;
+    var keep = M; M = base; var ms = [-5, -4, -3, -2, -1, 0].map(shift); M = keep;
+    var v = ms.map(function (q) { var a = inMon(q); return [q, tot(a, 'Thu'), tot(a, 'Chi')]; });
+    var top = Math.max.apply(null, v.map(function (q) { return Math.max(q[1], q[2]); }).concat([1]));
+    return '<div class="card"><div class="r"><h2>6 tháng gần đây</h2><span class="m"><span class="dot" style="background:#2237C7"></span>Thu &nbsp; <span class="dot" style="background:#F0643C"></span>Chi</span></div><div class="tr">' + v.map(function (q) {
+      return '<button class="' + (q[0] === M ? 'on' : '') + '" data-a="setm" data-v="' + q[0] + '" aria-label="Tháng ' + Number(q[0].slice(5)) + ', thu ' + m(q[1]) + ', chi ' + m(q[2]) + '"><span><i style="background:#2237C7;height:' + q[1] / top * 100 + '%"></i><i style="background:#F0643C;height:' + q[2] / top * 100 + '%"></i></span>T' + Number(q[0].slice(5)) + '</button>';
+    }).join('') + '</div></div>';
+  }
+
+  function donut(a) {
+    var all = tot(a, 'Chi'); if (!all) return '';
+    var v = D.chi.map(function (h) { return [h, sum(a, function (k) { return k.hm === h ? k.tien : 0; })]; }).filter(function (q) { return q[1] > 0; }).sort(function (x, y) { return y[1] - x[1]; });
+    if (v.length > 5) v = v.slice(0, 4).concat([['Khoản khác', sum(v.slice(4), function (q) { return q[1]; })]]);
+    var col = ['#2237C7', '#F0643C', '#56C7D4', '#F5B83D', '#8B9ABB'], R = 46, L = 2 * Math.PI * R, at = 0;
+    var arcs = v.map(function (q, i) { var w = q[1] / all * L, g = v.length > 1 ? 2.5 : 0, o = '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="' + col[i] + '" stroke-width="20" stroke-dasharray="' + Math.max(1, w - g) + ' ' + L + '" stroke-dashoffset="' + (-at) + '"/>'; at += w; return o; }).join('');
+    return '<div class="card"><h2>Tiền chi vào đâu</h2><div class="dn"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-90 60 60)">' + arcs + '</g><text x="60" y="57" text-anchor="middle" font-size="10" fill="#4A587C">Tổng chi</text><text x="60" y="73" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1B4D">' + (all >= 1e6 ? (all / 1e6).toFixed(1).replace('.', ',') + ' tr' : m(all / 1e3) + 'k') + '</text></svg><ul>' + v.map(function (q, i) {
+      var pc = q[1] / all * 100; return '<li><span><span class="dot" style="background:' + col[i] + '"></span>' + esc(q[0]) + '</span><span class="num b">' + (pc < 1 ? '<1' : Math.round(pc)) + '%</span></li>';
+    }).join('') + '</ul></div></div>';
+  }
+
+  function vTong() {
+    var a = mon(), th = tot(a, 'Thu'), ch = tot(a, 'Chi'), pm = inMon(shift(-1)), d = th - ch - tot(pm, 'Thu') + tot(pm, 'Chi');
+    var h = '<div class="home two"><div class="c"><div class="hero">' + monthBar() + '<div style="margin-top:4px">Còn lại sau chi phí</div><div class="big num">' + m(th - ch) + ' đ</div>' +
+      (pm.length && a.length ? '<div>' + (d === 0 ? 'Bằng' : (d > 0 ? 'Nhiều hơn' : 'Ít hơn') + ' ' + m(Math.abs(d)) + ' đ so với') + ' tháng ' + Number(shift(-1).slice(5)) + '</div>' : '') +
+      '<div class="g2" style="margin-top:14px"><div class="tile"><span class="dot" style="background:#2237C7"></span>Thu<b class="num">' + m(th) + '</b></div><div class="tile"><span class="dot" style="background:#F0643C"></span>Chi<b class="num">' + m(ch) + '</b></div></div></div>';
+    var cs = D.xe.map(function (x) { var k = a.filter(function (q) { return q.xe === x.id; }); return [x, tot(k, 'Thu'), tot(k, 'Chi')]; });
+    var top = Math.max.apply(null, cs.map(function (q) { return Math.max(q[1], q[2]); }).concat([1]));
+    var cars = '<div class="card" style="padding:14px 14px 2px"><div class="r"><h2>Từng xe</h2><span class="m"><span class="dot" style="background:#F0643C"></span>Chi &nbsp; <span class="dot" style="background:#2237C7"></span>Còn lại</span></div>' + cs.map(function (q) {
+      var n = q[1] - q[2];
+      return '<button class="row" data-a="rx" data-v="' + esc(q[0].id) + '"><span class="r"><span class="b">' + esc(q[0].ten) + '</span><span class="num b" style="font-size:17px' + (n < 0 ? ';color:#B83A14' : '') + '">' + m(n) + '</span></span><span class="sb"><i style="background:#F0643C;width:' + q[2] / top * 100 + '%"></i>' + (n > 0 ? '<i style="background:#2237C7;width:' + n / top * 100 + '%"></i>' : '') + '</span><span class="m">Thu ' + m(q[1]) + ', chi ' + m(q[2]) + '</span></button>';
+    }).join('') + '</div>';
+    var nho = '', no = D.chuyen.map(tripCalc).filter(function (c) { return c.due > 0; });
+    if (no.length) nho += '<button class="card r row" style="border:0" data-a="no"><span><span class="b">Khách còn nợ ' + m(sum(no, function (c) { return c.due; })) + ' đ</span><br><span class="m">' + no.length + ' chuyến chưa thu đủ</span></span><span class="b thu">Xem</span></button>';
+    D.xe.forEach(function (x) {
+      [['dangKiem', 'đăng kiểm'], ['baoHiem', 'bảo hiểm']].forEach(function (l) {
+        if (!x[l[0]]) return; var n = days(x[l[0]]); if (n > 30) return;
+        nho += '<button class="card warn r row" style="border:0" data-a="tab" data-v="xe"><span><span class="b">' + esc(x.ten) + (n < 0 ? ' đã hết hạn ' : ' sắp hết hạn ') + l[1] + '</span><br><span class="m" style="color:#4F4029">Hạn ' + vn(x[l[0]]) + '</span></span><span class="b thu">Xem</span></button>';
+      });
+      var left = x.nhotKm + x.nhotCk - x.km;
+      if (x.nhotKm && left < 1000) nho += '<button class="card warn r row" style="border:0" data-a="tab" data-v="xe"><span><span class="b">' + esc(x.ten) + ' đến kỳ thay nhớt</span><br><span class="m" style="color:#4F4029">' + (left > 0 ? 'Còn ' + m(left) + ' km' : 'Quá ' + m(-left) + ' km') + '</span></span><span class="b thu">Xem</span></button>';
+    });
+    if (!wide.matches) h += nho;
+    if (!D.so.length) h += '<div class="card">Sổ đang trống. Bấm <b>+ Ghi</b> để ghi khoản đầu tiên, hoặc vào <b>Chuyến</b> để thêm chuyến.</div>';
+    return h + cars + '</div><div class="c">' + trend() + donut(a) + (wide.matches ? nho : '') + '</div></div>';
+  }
+
+  function newF(o) { var f = { id: nid('k'), loai: 'Chi', xe: '', hm: 'Tài xế', tien: '', ngay: today(), chuyen: '', km: 0, donGia: 0, danhDau: '', ghiChu: '', edit: false, back: T === 'ghi' ? 'tq' : T }; for (var k in o) f[k] = o[k]; return f; }
+  function linkable() { return !(F.loai === 'Chi' && D.chiCuaXe.indexOf(F.hm) >= 0); }
+
+  function lit() { return F.donGia && digits(F.tien) ? dec(digits(F.tien) / F.donGia) + ' lít' : 'Tự tính'; }
+  function carTabs(sel, a) { return '<div class="ct' + (sel ? ' has' : '') + '" style="grid-template-columns:repeat(' + Math.min(3, D.xe.length) + ',minmax(0,1fr))">' + D.xe.map(function (q) { var on = q.id === sel; return '<button data-a="' + a + '" data-v="' + esc(q.id) + '" aria-pressed="' + on + '" class="' + (on ? 'on' : '') + '">' + esc(q.ten) + '</button>'; }).join('') + '</div>'; }
+
+  function onDay(d) { return D.chuyen.filter(function (t) { return t.ngayDi <= d && t.ngayVe >= d; }); }
+  function goiY() {
+    var day = onDay(F.ngay), all = D.chuyen.slice().sort(function (a, b) { return a.ngayDi < b.ngayDi ? 1 : -1; });
+    var l = day.length ? day : all.filter(function (t) { return t.ngayDi <= F.ngay; }).slice(0, 3), me = F.chuyen && trip(F.chuyen);
+    if (me && l.indexOf(me) < 0) l = [me].concat(l);
+    var rest = all.filter(function (t) { return l.indexOf(t) < 0; }), when = F.ngay === today() ? 'hôm nay' : 'ngày ' + dm(F.ngay);
+    var h = '<div class="m">' + (day.length ? 'Chuyến chạy ' + when : (when.charAt(0).toUpperCase() + when.slice(1)) + ' chưa có chuyến' + (l.length ? ', đây là các chuyến gần nhất' : '')) + '</div>';
+    h += l.map(function (t) { var on = t.id === F.chuyen; return '<button class="tp' + (on ? ' on' : '') + '" data-a="ft" data-v="' + esc(t.id) + '" aria-pressed="' + on + '"><span><span class="dot" style="background:' + co(t.xe)[0] + '"></span>' + esc(t.ten) + '</span><span class="m">' + esc(car(t.xe).ten) + ', ' + dm(t.ngayDi) + '</span></button>'; }).join('');
+    h += '<div class="g2" style="margin-top:6px"><button class="ch' + (F.chuyen ? '' : ' on') + '"' + (F.chuyen ? '' : ' style="background:#62708F;border-color:#62708F"') + ' data-a="ft" data-v="">Không gắn chuyến</button>' + (rest.length ? '<select data-t="1" aria-label="Chọn chuyến khác" class="ch" style="min-width:0;width:100%"><option value="">Chuyến khác...</option>' + rest.map(function (t) { return '<option value="' + esc(t.id) + '">' + dm(t.ngayDi) + ' ' + esc(t.ten) + ', ' + esc(car(t.xe).ten) + '</option>'; }).join('') + '</select>' : '') + '</div>';
+    if (!linkable()) {
+      var c = F.chuyen && trip(F.chuyen);
+      h += '<div class="due warn" style="margin-top:8px">' + (F.hm === 'Xăng dầu' ? 'Tiền đổ xăng dầu ghi cho xe, vì một bình chạy nhiều chuyến. ' + (c ? (c.km ? 'Chuyến ' + esc(c.ten) + ' tự chịu ' + m(tripCalc(c).fuel) + ' đ theo ' + m(c.km) + ' km đã chạy.' : 'Nhập km cho chuyến ' + esc(c.ten) + ' để app tự chia phần xăng dầu.') : 'Chuyến tự chịu phần của mình theo km đã chạy.') : F.hm + ' là chi phí của xe, không tính vào chuyến nào.') + '</div>';
+    }
+    return h;
+  }
+
+  function vGhi() {
+    var chi = F.loai === 'Chi', tone = chi ? '#B83A14' : '#2237C7', hasKm = F.hm === 'Xăng dầu' || F.hm === 'Bảo dưỡng', x = car(F.xe);
+    var h = '<div class="p ' + (chi ? 'chi-on' : 'thu-on') + '" style="gap:11px;padding-top:10px"><div class="r"><h1 style="font-size:23px">' + (F.edit ? 'Sửa khoản đã ghi' : 'Ghi thu chi') + '</h1><button class="btn" style="border:0;background:none" data-a="close">Đóng</button></div>';
+    var head = h; h = '';
+    h += '<div class="seg">' + ['Chi', 'Thu'].map(function (l) { return '<button data-a="fl" data-v="' + l + '" aria-pressed="' + (F.loai === l) + '"' + (F.loai === l ? ' style="background:' + tone + ';color:#fff"' : '') + '>' + l + '</button>'; }).join('') + '</div>';
+    h += '<div class="card" style="padding:12px"><div class="r" style="margin-bottom:6px"><h2>Chuyến</h2><input type="date" aria-label="Ngày" data-f="ngay" value="' + F.ngay + '" style="height:42px;min-width:0;padding:0 10px;border:1px solid #8B9ABB;border-radius:10px;background:#fff;font-size:16px"></div><div id="sg">' + goiY() + '</div></div>';
+    h += '<div>' + carTabs(F.xe, 'fx') + '<div class="pane">' + (F.xe ? 'Đang ghi cho <b>' + esc(x.ten) + '</b>' : 'Chọn xe trước khi ghi') + '</div></div>';
+    h += '<div class="g3">' + (chi ? D.chi : D.thu).map(function (t) { return '<button class="ch' + (t === F.hm ? ' on' : '') + '"' + (t === 'Chi khác' ? ' style="grid-column:span 3"' : '') + ' data-a="fh" data-v="' + esc(t) + '" aria-pressed="' + (t === F.hm) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
+    var A = h; h = '';
+    h += '<div class="amt num" style="color:' + tone + '">' + m(digits(F.tien)) + ' đ</div>';
+    var B = h; h = '';
+    h += '<div class="g2">';
+    if (hasKm) h += '<label>Km trên đồng hồ<input inputmode="numeric" data-f="km" data-n="1" placeholder="' + (x.km ? 'Lần trước ' + m(x.km) : 'Ví dụ 86.400') + '" value="' + (F.km ? m(F.km) : '') + '"></label>';
+    if (F.hm === 'Xăng dầu') h += '<label>Đơn giá (đ/lít)<input inputmode="numeric" data-f="donGia" data-n="1" placeholder="' + (F.xe ? 'Lần trước ' + m(x.giaMoi) : 'Ví dụ 20.000') + '" value="' + (F.donGia ? m(F.donGia) : '') + '"></label><div class="due" style="background:#D4F1F4;grid-column:span 2">Số lít<b id="lit">' + lit() + '</b></div>';
+    if (F.hm !== 'Xăng dầu') h += (hasKm ? '<label>' : '<label style="grid-column:span 2">') + 'Ghi chú<input data-f="ghiChu" maxlength="200" value="' + esc(F.ghiChu) + '"></label>';
+    h += '</div>';
+    if (hasKm) {
+      var tag = F.hm === 'Xăng dầu' ? 'Đầy bình' : 'Thay nhớt';
+      h += '<label class="ck"><input type="checkbox" data-f="danhDau" data-tag="' + tag + '"' + (F.danhDau === tag ? ' checked' : '') + '>' + (tag === 'Đầy bình' ? 'Đổ đầy bình' : 'Lần này có thay nhớt') + '</label>';
+    }
+    var E = h; h = '';
+    h += '<div class="g3">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'Xóa'].map(function (k) { return '<button class="key" data-a="key" data-v="' + k + '"' + (k === 'Xóa' ? ' style="font-size:16px"' : '') + '>' + k + '</button>'; }).join('') + '</div>';
+    if (F.edit) h += '<button class="btn x" data-a="fdel">Xóa khoản này</button>';
+    h += '<div class="save"><button data-a="fsave" style="background:' + tone + '">' + (F.edit ? 'Lưu thay đổi' : (chi ? 'Lưu chi' : 'Lưu thu') + (F.xe ? ', ' + esc(x.ten) : '')) + '</button></div>';
+    return head + (wide.matches ? '<div class="two"><div class="c">' + A + E + '</div><div class="c">' + B + h + '</div></div>' : A + B + E + h) + '</div>';
+  }
+
+  function vChuyen() {
+    if (C) return vSuaChuyen();
+    var h = '<div class="p" style="gap:10px"><div class="r"><h1>Từng chuyến</h1><button class="btn f" data-a="cnew">Thêm chuyến</button></div>';
+    h += '<div class="g2"><button class="ch' + (only ? '' : ' on') + '" data-a="only" data-v="">Theo tháng</button><button class="ch' + (only ? ' on' : '') + '" data-a="only" data-v="1">Khách còn nợ</button></div>' + (only ? '' : monthBar());
+    var ts = D.chuyen.filter(function (t) { return only ? tripCalc(t).due > 0 : t.ngayDi.slice(0, 7) === M; }).sort(function (a, b) { return a.ngayDi < b.ngayDi ? 1 : -1; });
+    if (wide.matches && ts.length && !ts.some(function (t) { return t.id === open; })) open = ts[0].id;
+    var side = ''; h += '<div class="list"><div class="c" style="gap:10px">';
+    if (!ts.length) h += '<div class="card">' + (only ? 'Không có khách nào còn nợ.' : 'Chưa có chuyến nào trong tháng này.') + '</div>';
+    ts.forEach(function (t) {
+      var c = tripCalc(t), on = open === t.id;
+      var ln = function (a, b, cl) { return '<div class="r ' + (cl || '') + '" style="padding:4px 0"><span>' + a + '</span><span class="num">' + b + '</span></div>'; };
+      h += '<div class="card" style="padding:0 14px' + (on && wide.matches ? ';box-shadow:0 0 0 2px #2237C7' : '') + '"><button class="row r" data-a="copen" data-v="' + esc(t.id) + '" aria-expanded="' + on + '"><span style="min-width:0"><span class="b">' + esc(t.ten) + '</span><br><span class="m">' + (t.ngayDi === t.ngayVe ? dm(t.ngayDi) : dm(t.ngayDi) + ' đến ' + dm(t.ngayVe)) + ', ' + esc(car(t.xe).ten) + '</span></span><span style="text-align:right"><span class="num b">' + m(c.net) + '</span><br><span class="m ' + (c.due ? 'chi b' : '') + '">' + (c.due ? 'Khách nợ ' + m(c.due) : 'Đã thu đủ') + '</span></span></button>';
+      if (on) {
+        var keep = h; h = '';
+        h += '<div style="padding-bottom:14px"><div style="border-top:1px solid #DFE9F1;padding-top:6px">' + ln(esc(t.loai), m(t.gia), 'b thu') + (c.tip ? ln('Tiền típ', m(c.tip), 'b thu') : '') + ln('Khách đã trả', m(c.got), 'm') + '</div>';
+        h += Object.keys(c.by).map(function (k) { return ln(esc(k), m(c.by[k])); }).join('');
+        h += t.km ? ln('Xăng dầu, ' + m(t.km) + ' km', m(c.fuel)) + '<div class="m">' + dec(t.km * t.lit100 / 100) + ' lít × ' + m(t.donGia) + ' đ/lít</div>' : '<button class="btn warn" style="width:100%;border:0;color:#4F4029;margin:6px 0" data-a="cedit" data-v="' + esc(t.id) + '">Nhập km để tính xăng dầu</button>';
+        h += ln('Tổng chi', m(c.spent), 'b chi') + '<div class="r b" style="padding:9px 12px;border-radius:10px;background:#D4F1F4"><span>Còn lại</span><span class="num">' + m(c.net) + '</span></div>';
+        if (t.ghiChu) h += '<div class="m" style="margin-top:8px">' + esc(t.ghiChu) + '</div>';
+        h += '<div class="g2" style="margin-top:12px"><button class="btn" data-a="cadd" data-v="' + esc(t.id) + '">Thêm khoản chi</button><button class="btn" data-a="ctip" data-v="' + esc(t.id) + '">Thêm tiền típ</button><button class="btn" data-a="cedit" data-v="' + esc(t.id) + '">Sửa chuyến</button>' + (c.due ? '<button class="btn f" data-a="cpay" data-v="' + esc(t.id) + '">Thu tiền khách</button>' : '') + '</div></div>';
+        if (wide.matches) { side = '<div class="card"><h2 style="font-size:20px;line-height:28px;margin-bottom:8px">' + esc(t.ten) + '</h2>' + h + '</div>'; h = keep; } else h = keep + h;
+      }
+      h += '</div>';
+    });
+    return h + '</div>' + side + '</div></div>';
+  }
+
+  function inp(lb, k, v, o) { o = o || {}; return '<label' + (o.w ? ' style="grid-column:span 2"' : '') + '>' + lb + '<input ' + (o.d ? 'type="date"' : o.n ? 'inputmode="numeric" data-n="1"' : o.s ? 'inputmode="decimal" data-s="1"' : 'maxlength="100"') + ' data-' + o.k + '="' + k + '" placeholder="' + (o.p || '') + '" value="' + esc(o.n ? (v ? m(v) : '') : v) + '"></label>'; }
+
+  function vSuaChuyen() {
+    var a = function (o) { o.k = 'c'; return o; }, g = car(C.xe);
+    return '<div class="p form"><div class="r"><h1>' + (C.edit ? 'Sửa chuyến' : 'Thêm chuyến') + '</h1><button class="btn" style="border:0;background:none" data-a="cclose">Đóng</button></div>' +
+      '<div class="g2">' + D.thu.filter(function (t) { return t !== 'Tiền típ'; }).map(function (t) { return '<button class="ch' + (t === C.loai ? ' on' : '') + '" data-a="cl" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
+      carTabs(C.xe, 'cx') +
+      '<div class="g2">' + inp('Tên chuyến', 'ten', C.ten, a({ w: 1, p: 'Ví dụ Đà Lạt 3 ngày' })) + inp('Ngày đi', 'ngayDi', C.ngayDi, a({ d: 1 })) + inp('Ngày về', 'ngayVe', C.ngayVe, a({ d: 1 })) +
+      inp('Giá thỏa thuận', 'gia', C.gia, a({ n: 1, p: 'Số tiền khách trả' })) + inp('Km đã chạy', 'km', C.km, a({ n: 1, p: 'Ước lượng, nhập sau' })) +
+      inp('Km đồng hồ lúc đi', 'kmDau', C.kmDau, a({ n: 1, p: g.km ? 'Lần trước ' + m(g.km) : 'Nếu có' })) + inp('Km đồng hồ lúc về', 'kmCuoi', C.kmCuoi, a({ n: 1, p: 'Nếu có' })) + inp('Ghi chú', 'ghiChu', C.ghiChu, a({ w: 1 })) + '</div>' +
+      '<div class="m">Nhập đủ km lúc đi và lúc về thì app tự ra km đã chạy. Không có thì nhập số km ước lượng.</div>' +
+      '<div class="m">Xăng dầu của chuyến tính theo ' + dec(g.haoThuc) + ' lít/100 km, đơn giá ' + m(g.giaMoi) + ' đ/lít. Km gồm cả đoạn chạy không khách.</div>' +
+      (C.edit ? '<button class="btn x" data-a="cdel">Xóa chuyến</button>' : '') + '<div class="save"><button data-a="csave" style="background:#2237C7">Lưu chuyến</button></div></div>';
+  }
+
+  function vBaoCao() {
+    var a = mon().filter(function (k) { return !rx || k.xe === rx; }), th = tot(a, 'Thu'), ch = tot(a, 'Chi');
+    var by = function (h) { return sum(a, function (k) { return k.hm === h ? k.tien : 0; }); };
+    var top = Math.max.apply(null, D.thu.concat(D.chi).map(by).concat([1]));
+    var box = function (t, all, list, cl, col) { return '<div class="card"><div class="r b ' + cl + '" style="font-size:16px;margin-bottom:6px"><span>' + t + '</span><span class="num">' + m(all) + '</span></div>' + list.map(function (h) { var v = by(h); return '<div class="bar"><span>' + esc(h) + '</span><i style="background:' + col + ';width:' + v / top * 100 + '%"></i><span class="num">' + m(v) + '</span></div>'; }).join('') + '</div>'; };
+    var h = '<div class="p"><div class="rh"><h1>Báo cáo</h1><div class="seg">' + [['', 'Hạng mục'], ['1', 'Lịch chuyến']].map(function (q) { var on = !!q[0] === cal; return '<button data-a="cv" data-v="' + q[0] + '" aria-pressed="' + on + '"' + (on ? ' style="background:#0E1B4D;color:#fff"' : '') + '>' + q[1] + '</button>'; }).join('') + '</div></div>' + monthBar() + '<div style="display:grid;grid-template-columns:repeat(' + Math.min(4, D.xe.length + 1) + ',minmax(0,1fr));gap:6px">' + [{ id: '', ten: 'Tất cả' }].concat(D.xe).map(function (x) { return '<button class="ch' + (x.id === rx ? ' on' : rx ? ' dim' : '') + '" style="font-size:13px;overflow:hidden" data-a="rc" data-v="' + esc(x.id) + '">' + esc(x.ten) + '</button>'; }).join('') + '</div>';
+    if (cal) return h + vLich() + '</div>';
+    h += '<div class="two"><div class="c"><div class="r"><span>Còn lại</span><span class="num" style="font-size:29px;line-height:38px;font-weight:700">' + m(th - ch) + ' đ</span></div>' + box('Thu', th, D.thu, 'thu', '#2237C7') + box('Chi', ch, D.chi, 'chi', '#F0643C');
+    var used = sum(D.chuyen.filter(function (t) { return t.ngayDi.slice(0, 7) === M && (!rx || t.xe === rx); }), function (t) { return tripCalc(t).fuel; }), buy = by('Xăng dầu');
+    if (buy || used) h += '<div class="card"><h2>Đối chiếu xăng dầu</h2><div class="r" style="margin-top:6px"><span>Đã đổ trong tháng</span><span class="num">' + m(buy) + '</span></div><div class="r"><span>Các chuyến dùng khoảng</span><span class="num">' + m(used) + '</span></div><div class="m" style="margin-top:6px">Lệch nhau là bình thường: dầu còn trong bình, dầu dư tháng trước, hoặc xe chạy ngoài chuyến.</div></div>';
+    h += '</div><div class="c" style="margin-top:' + (wide.matches ? 0 : 14) + 'px"><h2>Các khoản đã ghi</h2><div class="card" style="padding:0 14px">';
+    var l = a.slice().sort(function (p, q) { return p.ngay < q.ngay ? 1 : p.ngay > q.ngay ? -1 : 0; });
+    h += l.length ? l.map(function (k) { var t = D.chuyen.filter(function (c) { return c.id === k.chuyen; })[0]; return '<button class="row r" data-a="edit" data-v="' + esc(k.id) + '"><span style="min-width:0"><span class="b">' + esc(k.hm) + '</span><br><span class="m">' + dm(k.ngay) + ', ' + esc(car(k.xe).ten) + (t ? ', ' + esc(t.ten) : '') + (k.ghiChu ? ', ' + esc(k.ghiChu) : '') + '</span></span><span class="num b ' + (k.loai === 'Thu' ? 'thu' : 'chi') + '">' + (k.loai === 'Thu' ? '+' : '-') + m(k.tien) + '</span></button>'; }).join('') : '<p>Chưa có khoản nào.</p>';
+    return h + '</div></div></div></div>';
+  }
+
+  function vLich() {
+    var y = Number(M.slice(0, 4)), mo = Number(M.slice(5)), n = new Date(y, mo, 0).getDate(), lead = (new Date(y, mo - 1, 1).getDay() + 6) % 7;
+    var ts = D.chuyen.filter(function (t) { return (!rx || t.xe === rx) && t.ngayDi <= M + '-' + two(n) && t.ngayVe >= M + '-01'; });
+    var lanes = D.xe.filter(function (x) { return !rx || x.id === rx; });
+    var at = function (d) { return ts.filter(function (t) { return t.ngayDi <= d && t.ngayVe >= d; }); };
+    var rev = function (t) { return t.gia + tripCalc(t).tip; };
+    if (day.slice(0, 7) !== M) day = today().slice(0, 7) === M && at(today()).length ? today() : (ts.length ? ts.map(function (t) { return t.ngayDi < M + '-01' ? M + '-01' : t.ngayDi; }).sort().pop() : M + '-01');
+    var h = '<div class="calw"><div class="card" style="padding:10px 8px"><div class="cal">' + ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(function (q) { return '<div class="m" style="text-align:center">' + q + '</div>'; }).join('');
+    for (var i = 0; i < lead; i++) h += '<div></div>';
+    for (var d = 1; d <= n; d++) {
+      var ds = M + '-' + two(d), here = at(ds), go1 = sum(here.filter(function (t) { return t.ngayDi === ds; }), rev);
+      h += '<button class="dc' + (ds === day ? ' on' : '') + '" data-a="day" data-v="' + ds + '" aria-pressed="' + (ds === day) + '" aria-label="Ngày ' + d + ', ' + here.length + ' chuyến"><span class="dn1">' + d + '</span>' + lanes.map(function (x) {
+        var a = here.filter(function (t) { return t.xe === x.id; }), t = a[0]; if (!t) return '<i></i>';
+        var st = t.ngayDi === ds || d === 1, en = t.ngayVe === ds, c = co(x.id);
+        return '<i class="' + (st ? 'st ' : '') + (en ? 'en' : '') + '" style="background:' + c[0] + ';color:' + c[1] + '">' + (st ? (wide.matches ? esc(t.ten.replace(' trong ngày', '')) : esc(x.ten.replace('Xe ', ''))) + (a.length > 1 ? ' +' + (a.length - 1) : '') : '') + '</i>';
+      }).join('') + '<b class="num">' + (go1 ? short(go1) : '') + '</b></button>';
+    }
+    h += '</div><div class="m" style="padding:8px 6px 0">' + lanes.map(function (x) { return '<span style="white-space:nowrap;margin-right:12px"><span class="dot" style="background:' + co(x.id)[0] + '"></span>' + esc(x.ten) + '</span>'; }).join('') + '<br>Số tiền là giá chuyến cộng típ, ghi ở ngày đi.</div></div>';
+    var l = at(day), wd = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][new Date(day + 'T00:00:00').getDay()];
+    h += '<div class="c" style="gap:10px"><div class="r"><h2 style="font-size:19px;line-height:27px">' + wd + ', ' + dm(day) + '</h2><span class="m">' + (l.length ? l.length + ' chuyến' : '') + '</span></div>';
+    if (!l.length) h += '<div class="card">Ngày này không có chuyến.</div>';
+    l.forEach(function (t) {
+      var c = tripCalc(t), e = function (a, b, k) { return '<div><span class="m">' + a + '</span><b class="num ' + (k || '') + '" style="display:block;font-weight:600">' + b + '</b></div>'; };
+      h += '<button class="card" style="border:0;text-align:left;width:100%" data-a="goc" data-v="' + esc(t.id) + '"><span class="r"><span class="b" style="font-size:16px"><span class="dot" style="background:' + co(t.xe)[0] + '"></span>' + esc(t.ten) + '</span><span class="num b thu" style="font-size:18px">' + m(rev(t)) + '</span></span><span class="m">' + esc(car(t.xe).ten) + ', ' + (t.ngayDi === t.ngayVe ? 'trong ngày' : dm(t.ngayDi) + ' đến ' + dm(t.ngayVe)) + '</span><div class="g3" style="margin-top:8px;padding-top:8px;border-top:1px solid #DFE9F1">' + e('Đã thu', m(c.got + c.tip)) + e('Khách nợ', m(c.due), c.due ? 'chi' : '') + e('Còn lại', m(c.net)) + '</div></button>';
+    });
+    return h + '</div></div>';
+  }
+
+  function vXe() {
+    var b = function (o) { o.k = 'x'; return o; };
+    if (X) return '<div class="p form"><div class="r"><h1>Sửa hồ sơ xe</h1><button class="btn" style="border:0;background:none" data-a="xclose">Đóng</button></div><div class="g2">' + inp('Tên xe', 'ten', X.ten, b({ w: 1 })) + inp('Km hiện tại', 'km', X.km, b({ n: 1 })) + inp('Lít/100 km tạm tính', 'lit100', dec(X.lit100), b({ s: 1 })) + inp('Đơn giá tạm tính (đ/lít)', 'donGia', X.donGia, b({ n: 1 })) + inp('Km lần thay nhớt gần nhất', 'nhotKm', X.nhotKm, b({ n: 1 })) + inp('Thay nhớt mỗi (km)', 'nhotCk', X.nhotCk, b({ n: 1 })) + inp('Hạn đăng kiểm', 'dangKiem', X.dangKiem, b({ d: 1 })) + inp('Hạn bảo hiểm', 'baoHiem', X.baoHiem, b({ d: 1 })) + '</div><div class="save"><button data-a="xsave" style="background:#2237C7">Lưu hồ sơ</button></div></div>';
+    return '<div class="p"><h1>Xe của nhà</h1><div class="xe">' + D.xe.map(function (x) {
+      var left = x.nhotKm + x.nhotCk - x.km, pc = Math.max(0, Math.min(100, 100 - left / (x.nhotCk || 1) * 100));
+      var due = function (l, d) { return '<div class="due' + (d && days(d) <= 30 ? ' warn' : '') + '">' + l + '<b>' + vn(d) + '</b></div>'; };
+      return '<div class="card"><div class="r"><h2 style="font-size:18px">' + esc(x.ten) + '</h2><span class="m num">' + (x.km ? m(x.km) + ' km' : 'Chưa nhập km') + '</span></div><div class="r" style="margin-top:8px"><span>Thay nhớt</span><span class="b">' + (x.nhotKm ? (left > 0 ? 'Còn ' + m(left) + ' km' : 'Quá ' + m(-left) + ' km') : 'Chưa nhập') + '</span></div>' + (x.nhotKm ? '<div class="meter"><i style="width:' + pc + '%;background:' + (left < 1000 ? '#F0643C' : '#2237C7') + '"></i></div>' : '') +
+        '<div class="r" style="margin-top:8px"><span>Hao xăng dầu</span><span class="b num">' + dec(x.haoThuc) + ' lít/100 km</span></div><div class="r" style="margin-top:4px"><span>Đơn giá gần nhất</span><span class="b num">' + m(x.giaMoi) + ' đ/lít</span></div><div class="m">' + (x.daDo ? 'Tính từ các lần đổ đầy bình gần đây' : 'Tạm tính, đúng dần sau 2 lần đổ đầy bình') + '</div><div class="g2" style="margin-top:10px">' + due('Đăng kiểm', x.dangKiem) + due('Bảo hiểm', x.baoHiem) + '</div><button class="btn" style="width:100%;margin-top:10px" data-a="xedit" data-v="' + esc(x.id) + '">Sửa hồ sơ</button></div>';
+    }).join('') + '</div><button class="btn" data-a="cal">Thêm các hạn vào Google Calendar</button><button class="btn" style="border:0;background:none" data-a="thoat">Khóa app trên máy này</button></div>';
+  }
+
+  function draw() {
+    $('app').innerHTML = { tq: vTong, ghi: vGhi, ch: vChuyen, bc: vBaoCao, xe: vXe }[T]();
+    var form = T === 'ghi' || (T === 'ch' && C) || (T === 'xe' && X);
+    $('nav').hidden = !!form && !wide.matches; $('app').style.paddingBottom = wide.matches ? '' : form ? '0' : '96px';
+    $('nav').firstChild.innerHTML = [['tq', 'Tổng quan', 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z'], ['ch', 'Chuyến', 'M6 19a2 2 0 1 0 0-.1M18 5a2 2 0 1 0 0-.1M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7'], ['ghi', '+ Ghi', ''], ['bc', 'Báo cáo', 'M5 20V11M12 20V4M19 20v-6'], ['xe', 'Xe', 'M4 17v-5l2-5h12l2 5v5zM4 12h16M7 17v2M17 17v2']].map(function (n) { return '<button data-a="tab" data-v="' + n[0] + '" class="' + (n[0] === 'ghi' ? 'go' : n[0] === T ? 'on' : '') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + n[2] + '"/></svg>' + n[1] + '</button>'; }).join('');
+  }
+  function go(t) { if (t === 'ghi') F = newF({}); T = t; draw(); scrollTo(0, 0); }
+  function setCat(h) { F.hm = h; F.danhDau = h === 'Xăng dầu' ? 'Đầy bình' : ''; }
+  function kmAuto() { var e = document.querySelector('[data-c=km]'), ok = C.kmDau && C.kmCuoi > C.kmDau; if (ok) { C.km = C.kmCuoi - C.kmDau; e.value = m(C.km); } e.readOnly = !!ok; }
+  function trip(id) { return D.chuyen.filter(function (t) { return t.id === id; })[0]; }
+  function pick(o, ks) { var r = {}; ks.forEach(function (k) { r[k] = o[k]; }); return r; }
+
+  function saveF() {
+    var k = pick(F, ['id', 'loai', 'xe', 'hm', 'ngay', 'chuyen', 'km', 'donGia', 'danhDau', 'ghiChu']); k.tien = digits(F.tien);
+    if (!k.xe) return toast('Chưa chọn xe.');
+    if (!k.tien) return toast('Chưa nhập số tiền.');
+    if (!linkable()) k.chuyen = '';
+    var send = function () { call('luuKhoan', k, upd('Đã lưu ' + k.hm.toLowerCase() + ' ' + m(k.tien) + ' đ', function () { if (F.edit || F.one) { T = F.back; } else { F = newF({ xe: k.xe, loai: k.loai, hm: k.hm, ngay: k.ngay, chuyen: F.chuyen, back: F.back, danhDau: k.danhDau }); } })); };
+    if (k.hm === 'Xăng dầu' && (!k.km || !k.donGia)) return ask('Chưa có ' + (!k.km ? 'km trên đồng hồ' : 'đơn giá') + '. Vẫn lưu được, nhưng mức hao xăng dầu sẽ kém chính xác.', send);
+    if (!F.edit && !k.chuyen && linkable() && onDay(k.ngay).some(function (t) { return t.xe === k.xe; })) return ask(car(k.xe).ten + ' có chuyến ngày ' + dm(k.ngay) + ' nhưng khoản này chưa gắn chuyến. Vẫn lưu?', send);
+    var now = car(k.xe).km;
+    if (!F.edit && k.km && now && (k.km < now && k.ngay >= today() || k.km > now + 5000)) return ask('Km ' + m(k.km) + ' lệch nhiều so với lần trước là ' + m(now) + '. Bạn đã xem lại chưa?', send);
+    send();
+  }
+
+  var act = {
+    tab: function (v) { C = null; X = null; go(v); },
+    mo: function (v) { var p = M.split('-').map(Number), d = new Date(p[0], p[1] - 1 + Number(v), 1); M = iso(d).slice(0, 7); draw(); },
+    cv: function (v) { cal = !!v; draw(); }, day: function (v) { day = v; draw(); },
+    goc: function (v) { open = v; only = false; M = trip(v).ngayDi.slice(0, 7); C = null; go('ch'); },
+    setm: function (v) { M = v; draw(); },
+    rx: function (v) { rx = v; go('bc'); }, rc: function (v) { rx = v; draw(); },
+    no: function () { only = true; C = null; go('ch'); },
+    only: function (v) { only = !!v; draw(); },
+    close: function () { go(F.back); },
+    fl: function (v) { F.loai = v; var t = trip(F.chuyen); setCat(v === 'Chi' ? 'Tài xế' : t ? t.loai : 'Tiền tour'); draw(); },
+    ft: function (v) { var t = trip(v), set = function () { F.chuyen = v; if (t) { F.xe = t.xe; if (F.loai === 'Thu' && F.hm !== 'Tiền típ') F.hm = t.loai; } draw(); }; if (t && F.xe && F.xe !== t.xe && digits(F.tien)) return ask('Chuyến này chạy ' + car(t.xe).ten + '. Đổi từ ' + car(F.xe).ten + ' sang?', set); set(); },
+    fx: function (v) { if (F.xe === v) return; var go2 = function () { F.xe = v; F.chuyen = ''; draw(); }; if (F.xe && digits(F.tien)) return ask('Đang ghi cho ' + car(F.xe).ten + '. Đổi sang ' + car(v).ten + '?', go2); go2(); },
+    fh: function (v) { setCat(v); draw(); },
+    key: function (v) { F.tien = v === 'Xóa' ? String(F.tien).slice(0, -1) : (String(F.tien) + v).replace(/^0+/, '').slice(0, 10); document.querySelector('.amt').textContent = m(digits(F.tien)) + ' đ'; if ($('lit')) $('lit').textContent = lit(); },
+    fsave: saveF,
+    fdel: function () { ask('Xóa khoản ' + F.hm.toLowerCase() + ' ' + m(digits(F.tien)) + ' đ?', function () { call('xoaKhoan', F.id, upd('Đã xóa', function () { T = F.back; })); }); },
+    edit: function (v) { var k = D.so.filter(function (q) { return q.id === v; })[0]; F = newF(k); F.tien = String(k.tien); F.edit = true; F.back = 'bc'; T = 'ghi'; draw(); scrollTo(0, 0); },
+    copen: function (v) { open = open === v && !wide.matches ? '' : v; draw(); },
+    cnew: function () { C = { id: nid('c'), loai: 'Tiền tour', xe: D.xe[0].id, ten: '', ngayDi: today(), ngayVe: today(), gia: 0, km: 0, kmDau: 0, kmCuoi: 0, ghiChu: '' }; draw(); kmAuto(); scrollTo(0, 0); },
+    cedit: function (v) { C = pick(trip(v), ['id', 'loai', 'xe', 'ten', 'ngayDi', 'ngayVe', 'gia', 'km', 'kmDau', 'kmCuoi', 'ghiChu']); C.edit = true; draw(); kmAuto(); scrollTo(0, 0); },
+    cclose: function () { C = null; draw(); },
+    cl: function (v) { if (!C.ten || D.thu.indexOf(C.ten) >= 0) C.ten = v === 'Tiền tour' ? '' : v; C.loai = v; draw(); },
+    cx: function (v) { C.xe = v; draw(); kmAuto(); },
+    csave: function () { var c = C; if (c.kmDau && c.kmCuoi && c.kmCuoi <= c.kmDau) return toast('Km lúc về phải lớn hơn km lúc đi.'); call('luuChuyen', pick(c, ['id', 'loai', 'xe', 'ten', 'ngayDi', 'ngayVe', 'gia', 'km', 'kmDau', 'kmCuoi', 'ghiChu']), upd('Đã lưu chuyến', function () { open = c.id; M = c.ngayDi.slice(0, 7); only = false; C = null; })); },
+    cdel: function () { ask('Xóa chuyến ' + C.ten + '?', function () { call('xoaChuyen', C.id, upd('Đã xóa chuyến', function () { C = null; })); }); },
+    cadd: function (v) { var t = trip(v); F = newF({ xe: t.xe, chuyen: t.id, hm: 'Tài xế', danhDau: '', back: 'ch', one: true }); T = 'ghi'; draw(); scrollTo(0, 0); },
+    ctip: function (v) { var t = trip(v); F = newF({ loai: 'Thu', xe: t.xe, chuyen: t.id, hm: 'Tiền típ', danhDau: '', back: 'ch', one: true }); T = 'ghi'; draw(); scrollTo(0, 0); },
+    cpay: function (v) { var t = trip(v); F = newF({ loai: 'Thu', xe: t.xe, chuyen: t.id, hm: t.loai, tien: String(tripCalc(t).due), danhDau: '', back: 'ch', one: true }); T = 'ghi'; draw(); scrollTo(0, 0); },
+    xedit: function (v) { X = pick(car(v), ['id', 'ten', 'km', 'lit100', 'donGia', 'nhotKm', 'nhotCk', 'dangKiem', 'baoHiem']); draw(); scrollTo(0, 0); },
+    xclose: function () { X = null; draw(); },
+    xsave: function () { call('luuXe', X, upd('Đã lưu hồ sơ xe', function () { X = null; })); },
+    thoat: function () { ask('Khóa app trên máy này? Lần sau mở phải nhập lại mã PIN. Dữ liệu vẫn còn nguyên.', function () { nho(''); D = null; $('app').innerHTML = ''; $('nav').hidden = true; T = 'tq'; call('layDuLieu', undefined, upd()); }); },
+    cal: function () { call('themLich', undefined, function (n) { toast(n ? 'Đã đưa ' + n + ' hạn vào Google Calendar, nhắc trước 15, 7 và 3 ngày' : 'Chưa có hạn nào. Bấm Sửa hồ sơ để nhập ngày trước.'); }); }
+  };
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) act[b.dataset.a](b.dataset.v); });
+  document.addEventListener('input', function (e) {
+    var t = e.target, d = t.dataset, o = d.f ? F : d.c ? C : d.x ? X : null, k = d.f || d.c || d.x; if (!o) return;
+    if (d.tag) o[k] = t.checked ? d.tag : '';
+    else if (d.n) { o[k] = digits(t.value); t.value = o[k] ? m(o[k]) : ''; }
+    else if (d.s) o[k] = Number(t.value.replace(',', '.')) || 0;
+    else o[k] = t.value;
+    if (d.f === 'ngay' && t.value) $('sg').innerHTML = goiY();
+    if (d.c === 'kmDau' || d.c === 'kmCuoi') kmAuto();
+    if (d.f === 'donGia') $('lit').textContent = lit();
+    if (d.c === 'ngayDi' && C.ngayVe < C.ngayDi) { C.ngayVe = C.ngayDi; document.querySelector('[data-c=ngayVe]').value = C.ngayVe; }
+  });
+  document.addEventListener('change', function (e) { if (e.target.dataset.t && e.target.value) act.ft(e.target.value); });
+  wide.addEventListener('change', function () { if (D) draw(); });
+  call('layDuLieu', undefined, upd());
+})();
+</script>
+</body>
+</html>
